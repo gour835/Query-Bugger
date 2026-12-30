@@ -1,0 +1,68 @@
+services:
+  nextjs:
+    build:
+      context: .
+      dockerfile: dockerfile
+
+    container_name: nextjs
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      AUTOPILOT_URL: http://autopilot:8080
+
+    networks:
+      - ci-local
+
+  autopilot:
+    build:
+      context: ./autopilot
+      dockerfile: dockerfile
+
+    container_name: autopilot
+    ports:
+      - 8080:8080
+    networks:
+      - ci-local
+ 
+  github-runner:
+    image: myoung34/github-runner:latest
+    environment:
+      REPO_URL: https://github.com/gour835/query-bugger-test
+      RUNNER_NAME: query-bugger-test
+      RUNNER_TOKEN: BKU3DV4L4IDO4Q7KN6OCHRLLGKW2E
+      RUNNER_WORKDIR: /tmp/runner/work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /runner/data # Required for persistence
+      # RUNNER_GROUP: test-group # github enterprise only
+      RUNNER_SCOPE: 'repo'
+      LABELS: linux,x64,gpu
+      DISABLE_AUTOMATIC_DEREGISTRATION: "true"
+    security_opt:
+      # needed on SELinux systems to allow docker container to manage other docker containers
+      - label:disable
+    volumes:
+      - '/var/run/docker.sock:/var/run/docker.sock'
+      - '/runner/data:/runner/data' # required for persistence
+      - '/tmp/runner:/tmp/runner'
+
+
+  # gitlab-runner:
+  #   image: gitlab/gitlab-runner:latest
+
+  #   container_name: gitlab-runner
+
+  #   restart: always
+
+  #   volumes:
+  #     - gitlab-runner-config:/etc/gitlab-runner
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #   networks:
+  #     - ci-local
+
+networks:
+  ci-local:
+    external: true
+
+volumes:
+  runner-config:
