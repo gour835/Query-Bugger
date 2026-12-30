@@ -42,7 +42,6 @@ services:
     networks:
       - ci-local
 
-  
 networks:
   ci-local:
     external: true
