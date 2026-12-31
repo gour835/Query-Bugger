@@ -6,7 +6,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsx watch --env-file=../.env main.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "contract:emit": "prisma contract emit",
+    "db:push": "pnpm exec dotenv run -f ../.env -- pnpm exec prisma db update"
   },
   "keywords": [],
   "author": "",
@@ -16,11 +18,21 @@
     "@types/express": "^5.0.6",
     "@types/node": "^20.19.43",
     "nodemon": "^3.1.14",
+    "prisma": "^8.0.1",
     "ts-node": "^10.9.2",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^7.1.2"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "@prisma/orm-family-sql": "^8.0.1",
+    "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-postgres": "^8.0.1",
+    "@prisma/orm-target-postgres": "^8.0.1",
+    "@prisma/orm-toolchain": "^8.0.1",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "temporal-polyfill": "^1.0.9"
   }
 }

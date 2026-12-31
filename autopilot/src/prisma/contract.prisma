@@ -1,0 +1,21 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+  id        Uuid                @id @default(sql`gen_random_uuid()`)
+  email     String             @unique
+  username  String?
+  createdAt DateTime           @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model CiErrors{
+  id Uuid @id @default(sql`gen_random_uuid`)
+  
+}
+
+// pnpm exec dotenv run -f ../.env -- pnpm exec prisma db update
